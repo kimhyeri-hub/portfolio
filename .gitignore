@@ -1,0 +1,10 @@
+node_modules
+dist
+.env.local
+.env.*.local
+*.tsbuildinfo
+
+# 원본 자료 (사이트에는 public/ 의 사본만 사용)
+수상/
+mypass 시연영상/
+새 폴더/
