@@ -39,6 +39,9 @@ export const careerOf = (id: CareerId) => CAREER.find((c) => c.id === id)!;
 
 export const isCredentialKind = (id: string): id is CredentialKind => id === 'awards' || id === 'certifications';
 
+/** 상세 화면이 있는 종류: 수상만 (상장 이미지). 자격증은 목록만 보여준다 */
+export const hasDetail = (id: string): id is CredentialKind => id === 'awards';
+
 /** 수상 · 자격증 상세에 보여줄 값. 데이터 구조는 그대로 두고 읽는 방식만 맞춘다. */
 export type Credential = {
   name: string;
@@ -99,7 +102,7 @@ export function fromHash(hash: string): Screen {
     if (sub === 'info') return { id: 'info', index };
     return { id: 'project', index };
   }
-  if (isCredentialKind(head) && pid) {
+  if (hasDetail(head) && pid) {
     const index = Number(pid) - 1;
     if (Number.isInteger(index) && index >= 0 && index < careerOf(head).items.length) return { id: 'credential', kind: head, index };
     return { id: head };

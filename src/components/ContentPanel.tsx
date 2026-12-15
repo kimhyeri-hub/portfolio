@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { PROFILE, PROJECTS, type CareerItem } from '../data/portfolio';
-import { careerOf, credentialOf, isCareer, isCredentialKind, parentOf, titleOf, type CareerId, type CredentialKind, type Screen } from '../nav';
+import { careerOf, credentialOf, hasDetail, isCareer, isCredentialKind, parentOf, titleOf, type CareerId, type CredentialKind, type Screen } from '../nav';
 import type { LinkState } from './ContactUsb';
 import { ItemBody, ProofModal } from './CareerTrack';
 
@@ -578,8 +578,18 @@ function CredentialList({ kind, itemCursor, navigate }: { kind: CredentialKind; 
         <ul className="citems">
           {sec.items.map((_, i) => {
             const c = credentialOf(kind, i);
+            const cat = c.item.category;
+            // 분야가 바뀌는 곳에 분야 이름을 한 줄 넣어 AI · CLOUD / DATA / DESIGN 을 구분
+            const newGroup = !!cat && cat !== sec.items[i - 1]?.category;
             return (
-              <li key={`${c.name}-${i}`} className={`citem cred-item${i === itemCursor ? ' is-cursor' : ''}`}>
+              <Fragment key={`${c.name}-${i}`}>
+              {newGroup && (
+                <li className={`cred-group${c.item.minor ? ' cred-group--minor' : ''}`} aria-hidden>
+                  {cat}
+                </li>
+              )}
+              <li className={`citem cred-item${i === itemCursor ? ' is-cursor' : ''}`}>
+                {hasDetail(kind) ? (
                 <button className="cred-item__btn" onClick={() => navigate({ id: 'credential', kind, index: i })}>
                   {c.image && <img className="cred-item__thumb" src={c.image} alt="" loading="lazy" />}
                   <span className="cred-item__text">
@@ -591,7 +601,19 @@ function CredentialList({ kind, itemCursor, navigate }: { kind: CredentialKind; 
                     ›
                   </span>
                 </button>
+                ) : (
+                  // 자격증: 들어가서 볼 상세가 없으므로 누를 수 없는 정보 카드
+                  <div className="cred-item__btn cred-item__btn--static">
+                  {c.image && <img className="cred-item__thumb" src={c.image} alt="" loading="lazy" />}
+                  <span className="cred-item__text">
+                    <span className="cred-item__name">{c.name}</span>
+                    {c.item.paper && <span className="cred-item__paper">{c.item.paper}</span>}
+                    <span className="cred-item__meta">{[c.date, c.org].filter(Boolean).join(' · ')}</span>
+                  </span>
+                  </div>
+                )}
               </li>
+              </Fragment>
             );
           })}
         </ul>
@@ -630,6 +652,12 @@ function CredentialDetail({ kind, index, navigate }: { kind: CredentialKind; ind
       </header>
 
       <dl className="pmeta cred-meta">
+        {c.item.category && (
+          <div>
+            <dt>분야</dt>
+            <dd>{c.item.category}</dd>
+          </div>
+        )}
         <div>
           <dt>{c.dateLabel}</dt>
           <dd>{c.date ?? (DEV ? <span className="todo">입력 필요</span> : '—')}</dd>

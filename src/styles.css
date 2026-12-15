@@ -1468,16 +1468,167 @@ kbd {
   color: #75602e;
 }
 
+/* ── Footer: 얇은 구분선 아래 3단 (저작권 · 직무 · 아이콘 바로가기) ── */
 .site-foot {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px 24px;
   max-width: 1160px;
-  margin: 0 auto;
-  padding: 40px 40px 48px;
+  margin: 72px auto 0;
+  padding: 28px 40px 44px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.site-foot p {
+  margin: 0;
+}
+
+.site-foot__copy {
+  letter-spacing: 0.01em;
+}
+
+.site-foot__role {
   font-family: var(--font-lcd);
   font-size: 12px;
   letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.site-foot__links {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 아이콘 사이 얇은 세로 구분선 */
+.site-foot__links li + li {
+  border-left: 1px solid var(--line);
+}
+
+.site-foot__links a,
+.site-foot__links button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.site-foot__links a:hover,
+.site-foot__links button:hover {
+  color: var(--navy);
+}
+
+.site-foot__links a:focus-visible,
+.site-foot__links button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.site-foot__links svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Email: 아이콘 위에 뜨는 주소 + COPY 창 */
+.mailpop {
+  position: relative;
+}
+
+.mailpop__panel {
+  position: absolute;
+  right: -40px;
+  bottom: calc(100% + 10px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(31, 36, 41, 0.12);
+  white-space: nowrap;
+  animation: mailpopIn 0.16s ease-out both;
+}
+
+.mailpop__addr {
+  font-size: 13.5px;
+  color: var(--navy);
+  user-select: all;
+}
+
+.site-foot__links .mailpop__copy {
+  width: auto;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: var(--navy);
+  font-family: var(--font-lcd);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #fff;
+}
+
+.site-foot__links .mailpop__copy:hover {
+  color: #fff;
+  background: #34404b;
+}
+
+.site-foot__links .mailpop__copy.is-done {
+  background: var(--blue);
+}
+
+@keyframes mailpopIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mailpop__panel {
+    animation: none;
+  }
+}
+
+/* 좁은 화면: 세 줄로 쌓아 가운데 정렬 */
+@media (max-width: 760px) {
+  .site-foot {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+    margin-top: 56px;
+    text-align: center;
+  }
+  .site-foot__links {
+    justify-self: center;
+    margin-top: 4px;
+  }
+  /* 가운데 정렬 화면에서는 창도 아이콘 가운데 위로 */
+  .mailpop__panel {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: none;
+  }
 }
 
 /* ═══════════════════════ cable ═══════════════════════ */
@@ -2911,6 +3062,15 @@ kbd {
   color: var(--navy);
 }
 
+/* 제목 아래 편하게 연락해 달라는 한 줄 */
+.mailbox__lead {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--body-text);
+  word-break: keep-all;
+}
+
 .mailbox__side {
   display: flex;
   flex-direction: column;
@@ -3495,7 +3655,7 @@ kbd {
     grid-template-columns: 1fr;
   }
   .site-foot {
-    padding: 32px 20px 40px;
+    padding: 24px 20px 36px;
   }
 }
 
@@ -5362,6 +5522,35 @@ body {
 .cred-item:hover {
   border-color: rgba(84, 122, 157, 0.5);
 }
+
+/* 자격증: 상세가 없는 정보 카드라 누르는 느낌(커서 · 호버)을 주지 않는다 */
+.cred-item__btn--static {
+  cursor: default;
+}
+
+.cred-item:has(.cred-item__btn--static):hover {
+  border-color: var(--line);
+}
+
+/* 분야 구분 (AI · CLOUD / DATA / DESIGN) */
+.cred-group {
+  margin: 10px 0 -4px;
+  font-family: var(--font-lcd);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--blue);
+}
+
+.cred-group:first-child {
+  margin-top: 0;
+}
+
+/* DESIGN: 직무 연관성이 낮은 보조 이력이라 분야 이름만 차분한 회색으로 (카드는 다른 자격증과 동일) */
+.cred-group--minor {
+  margin-top: 18px;
+  color: var(--muted);
+}
+
 
 .cred-item__btn:focus-visible {
   outline: 2px solid var(--blue);

@@ -6,9 +6,10 @@ import ContentPanel from './components/ContentPanel';
 import CareerTrack from './components/CareerTrack';
 import ContactUsb, { type LinkState } from './components/ContactUsb';
 import VideoModal from './components/VideoModal';
+import SiteFooter from './components/SiteFooter';
 import Cable from './components/Cable';
 import { MENU, PROJECTS } from './data/portfolio';
-import { careerOf, fromHash, isCareer, isCredentialKind, menuIdOf, parentOf, projectIndexOf, screenOfMenu, toHash, type Screen } from './nav';
+import { careerOf, fromHash, hasDetail, isCareer, menuIdOf, parentOf, projectIndexOf, screenOfMenu, toHash, type Screen } from './nav';
 
 const clamp = (n: number, max: number) => Math.max(0, Math.min(max, n));
 const wrap = (n: number, len: number) => (n + len) % len;
@@ -255,8 +256,8 @@ export default function App() {
         // 프로젝트 상세에서 가운데 버튼 = INFO (한 번 더 누르면 개요로)
         else if (screen.id === 'project') navigate({ id: 'info', index: screen.index });
         else if (screen.id === 'info') navigate({ id: 'project', index: screen.index });
-        // 수상 · 자격증 목록에서 가운데 버튼 = 상세, 상세에서 = 이미지 확대
-        else if (isCareer(screen) && isCredentialKind(screen.id) && careerOf(screen.id).items.length)
+        // 수상 목록에서 가운데 버튼 = 상세, 상세에서 = 이미지 확대 (자격증은 목록만)
+        else if (isCareer(screen) && hasDetail(screen.id) && careerOf(screen.id).items.length)
           navigate({ id: 'credential', kind: screen.id, index: itemCursor });
         else if (screen.id === 'credential') window.dispatchEvent(new Event('credential:zoom'));
         // 시연 영상에서 가운데 버튼 = STOP
@@ -289,7 +290,7 @@ export default function App() {
       } else if (screen.id === 'projects') {
         setProjectCursor(row);
         navigate({ id: 'project', index: row });
-      } else if (isCareer(screen) && isCredentialKind(screen.id)) {
+      } else if (isCareer(screen) && hasDetail(screen.id)) {
         setItemCursor(row);
         navigate({ id: 'credential', kind: screen.id, index: row });
       } else if (isCareer(screen)) setItemCursor(row);
@@ -401,10 +402,7 @@ export default function App() {
       <CareerTrack navigate={navigate} />
       <ContactUsb link={link} onLink={setLink} />
 
-      <footer className="site-foot">
-        <span>© 2026 KIM HYERI</span>
-        <span>HYERI PLAYER · HP-01</span>
-      </footer>
+      <SiteFooter />
 
       {fullVideo && <VideoModal index={fullVideo.index} start={fullVideo.start} onClose={closeFull} />}
     </div>

@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { PROFILE } from '../data/portfolio';
-import { contactProvider } from '../lib/contact';
 import ContactForm from './ContactForm';
 
 export type LinkState = 'idle' | 'connecting' | 'connected';
 
-const DEV = import.meta.env.DEV;
 const CONNECT_MS = 700;
 /** 카드가 떠오른 뒤 커넥터가 꽂히기까지의 간격 */
 const AFTER_REVEAL_MS = 750;
@@ -74,6 +72,7 @@ export default function ContactUsb({ link, onLink }: { link: LinkState; onLink: 
             <div>
               <p className="eyebrow">CONTACT</p>
               <h2 id="connect-title">To. {PROFILE.name}</h2>
+              <p className="mailbox__lead">채용, 협업, 프로젝트에 관한 이야기라면 무엇이든 편하게 연락 주세요.</p>
             </div>
             <div className="mailbox__side">
               <p className="charge__state" role="status" aria-live="polite" key={link}>
@@ -87,31 +86,6 @@ export default function ContactUsb({ link, onLink }: { link: LinkState; onLink: 
               )}
             </div>
           </header>
-
-          <ul className="mailbox__links">
-            <li>
-              <a href={PROFILE.github} target="_blank" rel="noreferrer">
-                GitHub ↗
-              </a>
-            </li>
-            {PROFILE.email ? (
-              <li>
-                <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
-              </li>
-            ) : (
-              DEV && (
-                <li>
-                  <span className="todo">PROFILE.email 입력 필요</span>
-                </li>
-              )
-            )}
-          </ul>
-
-          {!contactProvider && DEV && (
-            <p className="mailbox__dev">
-              DEV: .env.local 에 VITE_CONTACT_ENDPOINT 또는 EmailJS 값을 설정하면 실제로 전송됩니다 (.env.example 참고).
-            </p>
-          )}
 
           {/* 연결 전에는 화면이 꺼진 것처럼 흐리게, 입력도 막아 둔다 */}
           <div className="charge__screen" inert={!connected}>

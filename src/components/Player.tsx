@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { MENU, PROFILE, PROJECTS, type CareerItem } from '../data/portfolio';
-import { careerOf, credentialOf, isCareer, isCredentialKind, titleOf, type Screen } from '../nav';
+import { careerOf, credentialOf, hasDetail, isCareer, titleOf, type Screen } from '../nav';
 import type { LinkState } from './ContactUsb';
 
 /** 첫 방문 안내 애니메이션에서 '눌린 것처럼' 보여줄 버튼 */
@@ -197,7 +197,7 @@ export default function Player(props: Props) {
                   <NowBar {...props} />
                 ) : (
                   <p className="lcd__hint" aria-hidden>
-                    {screen.id === 'menu' || screen.id === 'projects' || (isCareer(screen) && isCredentialKind(screen.id))
+                    {screen.id === 'menu' || screen.id === 'projects' || (isCareer(screen) && hasDetail(screen.id))
                       ? '◀◀ ▶▶ 이동    ● 선택    MENU 뒤로'
                       : screen.id === 'credential'
                         ? credentialOf(screen.kind, screen.index).image

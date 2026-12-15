@@ -24,7 +24,7 @@ export const PROFILE = {
   intro:
     'AI 기술과 외부 데이터를 실제 서비스 흐름으로 연결하는 백엔드 개발자입니다. 클라우드 기반 API 설계부터 데이터 검증, AI 모델 연동까지 서비스의 전체 흐름을 고려하며, 안정적이고 일관된 결과를 제공하는 시스템을 구현합니다.',
   github: 'https://github.com/kimhyeri-hub',
-  email: '', // 공개할 이메일 주소
+  email: 'dbjq24@gmail.com', // 공개 이메일 (Footer · Contact 의 mailto)
   // 메인 화면 시스템 모니터 위젯
   status: 'Open to Work',
   slogan: '데이터와 AI로 실제 문제를 해결하는 백엔드 개발자입니다.',
@@ -403,6 +403,10 @@ export type CareerItem = {
    * 둘 다 없으면 버튼이 '준비 중'으로 비활성화된다. 가짜 경로를 넣지 말 것.
    */
   proof?: { label: string; src?: string; href?: string };
+  /** 자격증 분야 (AI · CLOUD / DATA / DESIGN). 같은 분야끼리 묶어 표시 */
+  category?: string;
+  /** 직무 연관성이 낮은 보조 이력: 목록에서 한 단계 낮은 강조로 표시 */
+  minor?: boolean;
 };
 
 export type CareerSection = {
@@ -486,8 +490,10 @@ export const CAREER: CareerSection[] = [
     label: 'CERTIFICATIONS',
     lead: '자격증',
     items: [
-      { title: 'AWS Certified AI Practitioner', period: '2026.07', org: 'Amazon Web Services' },
-      { title: 'SQLD (SQL 개발자)', period: '2026.11', org: '한국데이터산업진흥원' },
+      // 직무 연관성이 높은 순서: AI · CLOUD → DATA → DESIGN(보조 이력)
+      { title: 'AWS Certified AI Practitioner', category: 'AI · CLOUD', period: '2026.07', org: 'Amazon Web Services' },
+      { title: 'SQLD (SQL 개발자)', category: 'DATA', period: '2026.11', org: '한국데이터산업진흥원' },
+      { title: 'GTQ 2급 (그래픽기술자격)', category: 'DESIGN', period: '2015.08', org: '한국생산성본부(KPC)', minor: true },
     ],
   },
 ];

@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
-import { ContactNotConfiguredError, contactProvider, sendContactMessage, type ContactPayload } from '../lib/contact';
+import { PROFILE } from '../data/portfolio';
+import { ContactNotConfiguredError, sendContactMessage, type ContactPayload } from '../lib/contact';
 
 type Field = keyof ContactPayload;
 type Errors = Partial<Record<Field, string>>;
@@ -65,7 +66,12 @@ export default function ContactForm() {
       setValues(EMPTY);
       setTouched({});
     } catch (err) {
-      if (err instanceof ContactNotConfiguredError) {
+      if (err instanceof ContactNotConfiguredError && PROFILE.email) {
+        // 전송 서비스가 아직 없으면 방문자의 메일 앱을 작성한 내용 그대로 연다
+        const body = `${values.message.trim()}\n\n—\n${values.name.trim()} <${values.email.trim()}>`;
+        window.location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(values.subject.trim())}&body=${encodeURIComponent(body)}`;
+        setStatus({ kind: 'success', text: '메일 앱에서 작성한 내용으로 메일 창을 열었습니다. 메일 앱에서 보내기를 눌러 주세요.' });
+      } else if (err instanceof ContactNotConfiguredError) {
         setStatus({
           kind: 'unconfigured',
           text: '아직 전송 서비스가 연결되지 않아 메시지를 보내지 않았습니다. 작성한 내용은 그대로 남아 있습니다.',
@@ -104,12 +110,6 @@ export default function ContactForm() {
 
   return (
     <form className="cform" onSubmit={onSubmit} noValidate>
-      {!contactProvider && (
-        <p className="cform__notice" role="note">
-          <strong>전송 기능 연결 전</strong> — 입력 확인까지만 동작하며, 아직 메시지가 실제로 전송되지는 않습니다.
-        </p>
-      )}
-
       <div className="cform__row">
         {input('name', 'Name', { autoComplete: 'name', placeholder: '홍길동' })}
         {input('email', 'Email', { type: 'email', autoComplete: 'email', inputMode: 'email', placeholder: 'you@company.com' })}
